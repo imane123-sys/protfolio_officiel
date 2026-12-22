@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Terminal, Shield, Activity, Truck, HeartPulse, Laptop, Bot, Sparkles } from 'lucide-react';
+import { ArrowRight, Terminal, Shield, Activity, Truck, HeartPulse, Laptop, Bot, Sparkles, QrCode, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SocialGithubIcon } from './TechIcons';
 
@@ -39,6 +39,38 @@ export const Projects = ({ onSelectProject }) => {
       );
     }
 
+    if (project.id === 'smartqueue') {
+      return (
+        <div className="w-full h-full flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="project-preview-badge flex items-center gap-1.5">
+              <MapPin size={12} className="text-amber-300" />
+              <span>Géolocalisation & QR Code</span>
+            </span>
+            <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+              <QrCode size={18} className="text-white" />
+            </div>
+          </div>
+
+          {/* Mini Virtual Queue Mockup */}
+          <div className="project-preview-mock">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-700 dark:text-amber-400 font-bold text-xs">
+                #SQ
+              </div>
+              <div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Ticket Virtuel #A-24 - File active</div>
+                <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">● Suivi Temps Réel & WebSocket</div>
+              </div>
+            </div>
+            <span className="text-xs font-mono font-bold bg-orange-50 dark:bg-orange-900/50 text-orange-600 dark:text-orange-300 px-2 py-1 rounded">
+              QR Code
+            </span>
+          </div>
+        </div>
+      );
+    }
+
     if (project.id === 'fleetflow') {
       return (
         <div className="w-full h-full flex flex-col justify-between">
@@ -71,13 +103,13 @@ export const Projects = ({ onSelectProject }) => {
       );
     }
 
-    if (project.id === 'healthcare-plus') {
+    if (project.id === 'medicare') {
       return (
         <div className="w-full h-full flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="project-preview-badge flex items-center gap-1.5">
               <Shield size={12} className="text-cyan-300" />
-              <span>Données Médicales Sécurisées</span>
+              <span>Gestion Médicale Sécurisée</span>
             </span>
             <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
               <HeartPulse size={18} className="text-white" />
@@ -88,15 +120,15 @@ export const Projects = ({ onSelectProject }) => {
           <div className="project-preview-mock">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950 flex items-center justify-center text-sky-700 dark:text-sky-400 font-bold text-xs">
-                +HC
+                +MC
               </div>
               <div>
-                <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Dossier Patient & Consultations</div>
-                <div className="text-[11px] text-sky-600 dark:text-sky-400 font-medium">● Cache Redis activé (98ms)</div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Dossiers Patients & Rendez-vous</div>
+                <div className="text-[11px] text-sky-600 dark:text-sky-400 font-medium">● API REST React & Spring Boot</div>
               </div>
             </div>
             <span className="text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 px-2 py-1 rounded">
-              RBAC Auth
+              JWT Auth
             </span>
           </div>
         </div>
