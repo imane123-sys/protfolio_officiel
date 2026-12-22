@@ -23,20 +23,51 @@ export const Contact = ({ onCopyToast }) => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleCopy = (text, label) => {
     navigator.clipboard.writeText(text);
     onCopyToast(`${label} copié dans le presse-papier !`);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
+    setErrorMessage("");
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${contactInfo.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _replyto: formData.email,
+            subject: formData.subject || "Nouveau message depuis le Portfolio",
+            _subject: formData.subject
+              ? `[Portfolio] ${formData.subject}`
+              : "[Portfolio] Nouveau message de contact",
+            _template: "table",
+            message: formData.message,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(
+          result.message || "Impossible d'envoyer le message pour le moment."
+        );
+      }
+
       setSubmitted(true);
 
       // Trigger Confetti Celebration
@@ -51,7 +82,14 @@ export const Contact = ({ onCopyToast }) => {
         setFormData({ name: "", email: "", subject: "", message: "" });
         setSubmitted(false);
       }, 5000);
-    }, 900);
+    } catch (error) {
+      setErrorMessage(
+        error.message ||
+          "Une erreur est survenue lors de l'envoi. Veuillez réessayer ou écrire directement par email."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -219,6 +257,20 @@ export const Contact = ({ onCopyToast }) => {
                     className="form-textarea resize-none"
                   ></textarea>
                 </div>
+
+                {errorMessage && (
+                  <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm">
+                    {errorMessage}{" "}
+                    <a
+                      href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(
+                        formData.subject || "Contact Portfolio"
+                      )}&body=${encodeURIComponent(formData.message)}`}
+                      className="underline font-semibold"
+                    >
+                      Envoyer via votre messagerie
+                    </a>
+                  </div>
+                )}
 
                 <button
                   type="submit"
