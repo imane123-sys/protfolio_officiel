@@ -422,6 +422,47 @@ export const portfolioData = {
         "Architecture Full-Stack découplée et conteneurisée (Docker Compose) : API REST & WebSocket Spring Boot (Java 21, Spring Data JPA, Flyway, ZXing) connectée à un Frontend React.js / Vite / Material UI.",
     },
     {
+      id: "medicare",
+      title: "MediCare",
+      subtitle:
+        "Application web de gestion médicale et de suivi des rendez-vous",
+      type: "Application Web Full-Stack & Santé",
+      badge: "Gestion Médicale & Sécurité JWT",
+      coverGradient:
+        "linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #4338ca 100%)",
+      accentColor: "#0284c7",
+      githubFrontendUrl: "https://github.com/imane123-sys/MediCare_front",
+      githubBackendUrl: "https://github.com/imane123-sys/MediCare_Backend",
+      summary:
+        "Conception et développement d’une application Full-Stack dédiée à la gestion des patients, à la planification des rendez-vous et à la gestion des dossiers médicaux.",
+      fullDescription:
+        "Conception et développement d’une application Full-Stack dédiée à la gestion des patients, à la planification des rendez-vous et à la gestion des dossiers médicaux. Mise en place d’une authentification sécurisée avec gestion des rôles via Spring Security et JWT, ainsi que d’une API REST connectée à une interface React pour assurer les échanges de données.",
+      features: [
+        "Gestion centralisée des patients et suivi complet des dossiers médicaux",
+        "Planification et suivi des rendez-vous médicaux en ligne",
+        "Authentification sécurisée avec gestion des rôles via Spring Security et JWT",
+        "API REST connectée à une interface React.js via Axios pour des échanges de données fluides",
+        "Persistance MySQL avec Spring Data JPA / Hibernate et migrations automatisées via Flyway",
+        "Conteneurisation avec Docker et documentation interactive Swagger / OpenAPI",
+      ],
+      technologies: [
+        { name: "Java 21", bg: "#FEE2E2", color: "#B91C1C" },
+        { name: "Spring Boot", bg: "#DCFCE7", color: "#15803D" },
+        { name: "Spring Security", bg: "#E0E7FF", color: "#4338CA" },
+        { name: "JWT", bg: "#F3E8FF", color: "#7E22CE" },
+        { name: "Spring Data JPA", bg: "#FEF3C7", color: "#B45309" },
+        { name: "Hibernate", bg: "#FEF3C7", color: "#92400E" },
+        { name: "MySQL", bg: "#CFFAFE", color: "#0E7490" },
+        { name: "Flyway", bg: "#FFEDD5", color: "#C2410C" },
+        { name: "React.js", bg: "#E0F2FE", color: "#0369A1" },
+        { name: "Axios", bg: "#EDE9FE", color: "#6D28D9" },
+        { name: "Docker", bg: "#DBEAFE", color: "#1D4ED8" },
+        { name: "Swagger/OpenAPI", bg: "#ECFCCB", color: "#4D7C0F" },
+      ],
+      architecture:
+        "Architecture Full-Stack découplée : Backend REST Java 21 / Spring Boot sécurisé par Spring Security & JWT avec persistance MySQL (Hibernate / Flyway) sous Docker, connecté à un Frontend React.js via Axios.",
+    },
+    {
       id: "fleetflow",
       title: "FleetFlow",
       subtitle: "API REST de gestion logistique et suivi des livraisons",
@@ -485,47 +526,6 @@ export const portfolioData = {
       ],
       architecture:
         "Clean Architecture en couches (Controller -> Service -> Repository -> Entity) avec DTOs découplés via MapStruct et validation Bean Validation.",
-    },
-    {
-      id: "medicare",
-      title: "MediCare",
-      subtitle:
-        "Application web de gestion médicale et de suivi des rendez-vous",
-      type: "Application Web Full-Stack & Santé",
-      badge: "Gestion Médicale & Sécurité JWT",
-      coverGradient:
-        "linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #4338ca 100%)",
-      accentColor: "#0284c7",
-      githubFrontendUrl: "https://github.com/imane123-sys/MediCare_front",
-      githubBackendUrl: "https://github.com/imane123-sys/MediCare_Backend",
-      summary:
-        "Conception et développement d’une application Full-Stack dédiée à la gestion des patients, à la planification des rendez-vous et à la gestion des dossiers médicaux.",
-      fullDescription:
-        "Conception et développement d’une application Full-Stack dédiée à la gestion des patients, à la planification des rendez-vous et à la gestion des dossiers médicaux. Mise en place d’une authentification sécurisée avec gestion des rôles via Spring Security et JWT, ainsi que d’une API REST connectée à une interface React pour assurer les échanges de données.",
-      features: [
-        "Gestion centralisée des patients et suivi complet des dossiers médicaux",
-        "Planification et suivi des rendez-vous médicaux en ligne",
-        "Authentification sécurisée avec gestion des rôles via Spring Security et JWT",
-        "API REST connectée à une interface React.js via Axios pour des échanges de données fluides",
-        "Persistance MySQL avec Spring Data JPA / Hibernate et migrations automatisées via Flyway",
-        "Conteneurisation avec Docker et documentation interactive Swagger / OpenAPI",
-      ],
-      technologies: [
-        { name: "Java 21", bg: "#FEE2E2", color: "#B91C1C" },
-        { name: "Spring Boot", bg: "#DCFCE7", color: "#15803D" },
-        { name: "Spring Security", bg: "#E0E7FF", color: "#4338CA" },
-        { name: "JWT", bg: "#F3E8FF", color: "#7E22CE" },
-        { name: "Spring Data JPA", bg: "#FEF3C7", color: "#B45309" },
-        { name: "Hibernate", bg: "#FEF3C7", color: "#92400E" },
-        { name: "MySQL", bg: "#CFFAFE", color: "#0E7490" },
-        { name: "Flyway", bg: "#FFEDD5", color: "#C2410C" },
-        { name: "React.js", bg: "#E0F2FE", color: "#0369A1" },
-        { name: "Axios", bg: "#EDE9FE", color: "#6D28D9" },
-        { name: "Docker", bg: "#DBEAFE", color: "#1D4ED8" },
-        { name: "Swagger/OpenAPI", bg: "#ECFCCB", color: "#4D7C0F" },
-      ],
-      architecture:
-        "Architecture Full-Stack découplée : Backend REST Java 21 / Spring Boot sécurisé par Spring Security & JWT avec persistance MySQL (Hibernate / Flyway) sous Docker, connecté à un Frontend React.js via Axios.",
     },
     // {
     //   id: "fullstack-portal",

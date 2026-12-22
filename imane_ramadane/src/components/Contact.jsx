@@ -260,15 +260,7 @@ export const Contact = ({ onCopyToast }) => {
 
                 {errorMessage && (
                   <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm">
-                    {errorMessage}{" "}
-                    <a
-                      href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(
-                        formData.subject || "Contact Portfolio"
-                      )}&body=${encodeURIComponent(formData.message)}`}
-                      className="underline font-semibold"
-                    >
-                      Envoyer via votre messagerie
-                    </a>
+                    {errorMessage}
                   </div>
                 )}
 
