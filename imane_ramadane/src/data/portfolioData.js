@@ -1,6 +1,7 @@
 export const portfolioData = {
   personal: {
     name: "RAMADANE IMANE",
+    shortName: "IR",
     firstName: "Imane",
     lastName: "Ramadane",
     role: "Développeuse Web Full Stack",

@@ -41,7 +41,7 @@ export const Navbar = ({ onOpenResume, activeSection, onNavigate, isDarkMode, on
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="brand-name">{portfolioData.personal.name}</span>
+                <span className="brand-name">{portfolioData.personal.shortName}</span>
                 <span className="brand-status-dot" title="Disponible pour de nouvelles opportunités"></span>
               </div>
             </div>
