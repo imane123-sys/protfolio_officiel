@@ -129,8 +129,31 @@ export const ProjectModal = ({ project, onClose }) => {
           </div>
 
           {/* Modal Footer Actions with Code GitHub Button */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-            {project.githubUrl ? (
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            {project.githubFrontendUrl && project.githubBackendUrl ? (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={project.githubFrontendUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-white-pill px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 text-slate-800 dark:text-slate-200"
+                >
+                  <SocialGithubIcon size={17} />
+                  <span>GitHub Frontend</span>
+                  <ExternalLink size={14} className="opacity-70" />
+                </a>
+                <a
+                  href={project.githubBackendUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-white-pill px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 text-slate-800 dark:text-slate-200"
+                >
+                  <SocialGithubIcon size={17} />
+                  <span>GitHub Backend</span>
+                  <ExternalLink size={14} className="opacity-70" />
+                </a>
+              </div>
+            ) : project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"

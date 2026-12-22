@@ -334,6 +334,47 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "flow-ai",
+      title: "Flow AI",
+      subtitle:
+        "Application web intelligente de gestion des incidents et interventions",
+      type: "Application Web Full-Stack & IA",
+      badge: "IA Google Gemini & Temps Réel",
+      coverGradient:
+        "linear-gradient(135deg, #0d9488 0%, #2563eb 50%, #7c3aed 100%)",
+      accentColor: "#0d9488",
+      githubFrontendUrl: "https://github.com/imane123-sys/SmartFlow-Ai-Front",
+      githubBackendUrl: "https://github.com/imane123-sys/SmartFlow-Ai-Back",
+      summary:
+        "Conception et développement d’une application Full-Stack permettant de centraliser la gestion des incidents, du diagnostic assisté par IA (Google Gemini) jusqu’au suivi des interventions.",
+      fullDescription:
+        "Conception et développement d’une application Full-Stack permettant de centraliser la gestion des incidents, du diagnostic assisté par IA (Google Gemini) jusqu’au suivi des interventions. Intégration d’une authentification sécurisée par JWT avec gestion des rôles, de notifications en temps réel et par e-mail, ainsi que de tableaux de bord personnalisés.",
+      features: [
+        "Centralisation complète de la gestion des incidents jusqu'au suivi des interventions",
+        "Diagnostic assisté par intelligence artificielle grâce à l'intégration de Google Gemini",
+        "Authentification sécurisée par JWT avec gestion des rôles et contrôle d'accès (Spring Security)",
+        "Notifications en temps réel via WebSocket et alertes automatisées par e-mail",
+        "Tableaux de bord personnalisés pour le suivi des incidents et de l'activité",
+        "Interface utilisateur moderne et réactive développée avec React.js et Vite",
+        "Documentation interactive des APIs avec Swagger et tests automatisés avec JUnit",
+      ],
+      technologies: [
+        { name: "Java 21", bg: "#FEE2E2", color: "#B91C1C" },
+        { name: "Spring Boot", bg: "#DCFCE7", color: "#15803D" },
+        { name: "Spring Security", bg: "#E0E7FF", color: "#4338CA" },
+        { name: "JWT", bg: "#F3E8FF", color: "#7E22CE" },
+        { name: "MySQL", bg: "#CFFAFE", color: "#0E7490" },
+        { name: "React.js", bg: "#E0F2FE", color: "#0369A1" },
+        { name: "Vite", bg: "#FEF3C7", color: "#B45309" },
+        { name: "WebSocket", bg: "#CCFBF1", color: "#0F766E" },
+        { name: "Google Gemini", bg: "#FCE7F3", color: "#BE185D" },
+        { name: "Swagger", bg: "#ECFCCB", color: "#4D7C0F" },
+        { name: "JUnit", bg: "#DCFCE7", color: "#166534" },
+      ],
+      architecture:
+        "Architecture Full-Stack découplée : Backend Java 21 / Spring Boot avec Spring Security (JWT), WebSocket, persistance MySQL et intégration Google Gemini, connecté à un Frontend React.js propulsé par Vite.",
+    },
+    {
       id: "fleetflow",
       title: "FleetFlow",
       subtitle: "API REST de gestion logistique et suivi des livraisons",

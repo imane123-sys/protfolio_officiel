@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Terminal, Shield, Activity, Truck, HeartPulse, Laptop } from 'lucide-react';
+import { ArrowRight, Terminal, Shield, Activity, Truck, HeartPulse, Laptop, Bot, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { SocialGithubIcon } from './TechIcons';
 
@@ -7,6 +7,38 @@ export const Projects = ({ onSelectProject }) => {
   const { projects } = portfolioData;
 
   const getProjectMockupVisual = (project) => {
+    if (project.id === 'flow-ai') {
+      return (
+        <div className="w-full h-full flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="project-preview-badge flex items-center gap-1.5">
+              <Sparkles size={12} className="text-teal-300" />
+              <span>IA Gemini & Temps Réel</span>
+            </span>
+            <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+              <Bot size={18} className="text-white" />
+            </div>
+          </div>
+
+          {/* Mini AI Incident Management Mockup */}
+          <div className="project-preview-mock">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-teal-100 dark:bg-teal-950 flex items-center justify-center text-teal-700 dark:text-teal-400 font-bold text-xs">
+                AI
+              </div>
+              <div>
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Diagnostic IA & Suivi Interventions</div>
+                <div className="text-[11px] text-teal-600 dark:text-teal-400 font-medium">● WebSocket & Notifications Email</div>
+              </div>
+            </div>
+            <span className="text-xs font-mono font-bold bg-indigo-50 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 px-2 py-1 rounded">
+              Gemini AI
+            </span>
+          </div>
+        </div>
+      );
+    }
+
     if (project.id === 'fleetflow') {
       return (
         <div className="w-full h-full flex flex-col justify-between">
@@ -160,8 +192,8 @@ export const Projects = ({ onSelectProject }) => {
                 </div>
 
                 {/* Action Button Row with Voir Projet + GitHub Link */}
-                <div className="project-btn-row mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
+                <div className="project-btn-row mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 flex-wrap">
                     {/* Voir le Projet Button */}
                     <button
                       type="button"
@@ -172,8 +204,31 @@ export const Projects = ({ onSelectProject }) => {
                       <ArrowRight size={16} />
                     </button>
 
-                    {/* GitHub Code Link beside Voir Button */}
-                    {project.githubUrl && (
+                    {/* GitHub Code Link(s) beside Voir Button */}
+                    {project.githubFrontendUrl && project.githubBackendUrl ? (
+                      <>
+                        <a
+                          href={project.githubFrontendUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-white-pill px-3.5 py-2.5 rounded-full font-semibold text-sm flex items-center gap-1.5 text-slate-700 dark:text-slate-200 no-underline cursor-pointer"
+                          title={`Voir le code Frontend de ${project.title}`}
+                        >
+                          <SocialGithubIcon size={16} />
+                          <span>Frontend</span>
+                        </a>
+                        <a
+                          href={project.githubBackendUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-white-pill px-3.5 py-2.5 rounded-full font-semibold text-sm flex items-center gap-1.5 text-slate-700 dark:text-slate-200 no-underline cursor-pointer"
+                          title={`Voir le code Backend de ${project.title}`}
+                        >
+                          <SocialGithubIcon size={16} />
+                          <span>Backend</span>
+                        </a>
+                      </>
+                    ) : project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
